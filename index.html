@@ -33,7 +33,7 @@ h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px}
 .kick{color:var(--teal);font-weight:600;font-size:14px;margin:0 0 8px}
 .lede{color:var(--mut);max-width:70ch;margin:10px 0 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
-.seg{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg{display:flex;width:fit-content;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex-wrap:wrap}
 .seg button{border:0;background:transparent;color:var(--ink);font:500 15px Manrope,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
 .seg button+button{border-left:1px solid var(--rule)}
 .seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
@@ -167,7 +167,7 @@ body.locked #login{display:grid}
   <h1 id="ttl">Registro de avance de los indicadores del Programa</h1>
   <p class="lede">Cada jefatura captura lo alcanzado al cierre de cada trimestre, con la misma programación de la hoja «Control de indicadores PAT DATMP 2027». Toca una celda de la matriz: se abre una ventana con el resumen del indicador y el registro de su avance; el semáforo se calcula con los parámetros de la ficha técnica.</p>
   <div class="bar">
-    <div><div class="lbl" id="lq">Trimestre</div><div class="seg" role="group" aria-labelledby="lq" id="qs"></div></div>
+    <div><div class="lbl" id="lq">Trimestre</div><div class="seg" role="group" aria-labelledby="lq" id="qs"></div><div class="lbl" id="qn" style="margin-top:6px"></div></div>
     <div><div class="lbl" id="la">Área responsable</div><div class="seg" role="group" aria-labelledby="la" id="as"></div></div>
     <div class="exp"><div class="lbl">Reporte</div><button class="btn gold" id="xp" type="button">Exportar reporte PDF</button></div>
   </div>
@@ -257,7 +257,14 @@ async function api(action,data){
 }
 let AV={},LOG=[],names={};
 let q=0,area='Todas',open=null;const who=()=>SES?SES.n:'';
-try{const sq=sessionStorage.getItem('pat-q');if(sq!==null)q=+sq||0;area=sessionStorage.getItem('pat-a')||'Todas'}catch(e){}
+// Los trimestres se habilitan conforme avanza el año (fecha local del equipo). T1 siempre está disponible.
+const APERTURA=['2026-01-01','2027-04-01','2027-07-01','2027-10-01'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fechaDe=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+const abiertos=()=>{const t=new Date();return Math.max(1,APERTURA.filter(d=>t>=fechaDe(d)).length)};
+const QV=()=>Q.slice(0,abiertos());
+let qGuardado=null;try{const sq=sessionStorage.getItem('pat-q');if(sq!==null)qGuardado=+sq||0;area=sessionStorage.getItem('pat-a')||'Todas'}catch(e){}
+q=qGuardado===null?abiertos()-1:Math.min(qGuardado,abiertos()-1);
 
 function lastQ(i){for(let k=3;k>=0;k--)if(AV[key(i.id,k)])return k;return -1}
 // Cumplimiento = alcanzado / programado del trimestre. Avance anual = último acumulado (o suma de trimestres) / meta anual.
@@ -273,7 +280,10 @@ function calc(ind,qi,r){
 function visible(){const ids=allIds();return IND.filter(i=>ids.includes(i.id)&&(area==='Todas'||i.area===area))}
 
 function renderBars(){
-  $('#qs').innerHTML=Q.map((t,i)=>`<button aria-pressed="${i===q}" data-q="${i}">${t} <span class="lbl" style="color:inherit;opacity:.75">${QL[i]}</span></button>`).join('');
+  const n=abiertos();if(q>n-1)q=n-1;
+  const prox=n<4?fechaDe(APERTURA[n]):null;
+  $('#qn').textContent=prox?`${Q[n]} se habilita el ${prox.getDate()} de ${MESES[prox.getMonth()]} de ${prox.getFullYear()}.`:'';
+  $('#qs').innerHTML=QV().map((t,i)=>`<button aria-pressed="${i===q}" data-q="${i}">${t} <span class="lbl" style="color:inherit;opacity:.75">${QL[i]}</span></button>`).join('');
   const all=!SES||SCOPE[SES.a]==null;$('#as').parentElement.hidden=!all;if(!all)area='Todas';
   $('#ses').innerHTML=SES?`<span>Sesión: <strong>${esc(SES.n)}</strong> · ${esc(all?'DATMP · todos los indicadores':(AREAS[SCOPE[SES.a]]||SES.a))}</span><button class="btn ghost sm" id="cpw" type="button">Cambiar contraseña</button><button class="lnk" id="lo" type="button">Cerrar sesión</button>${SES.inicial?'<span class="warn">Usas tu contraseña inicial: cámbiala</span>':''}`:'';
   $('#as').innerHTML=['Todas',...Object.keys(AREAS)].map(a=>`<button aria-pressed="${a===area}" data-a="${esc(a)}" title="${esc(AREAS[a]||'Todas las áreas')}">${esc(a)}</button>`).join('');
@@ -289,12 +299,12 @@ function renderSum(){
   <div><b>${k.n}</b><span><span class="dot dn"></span>sin captura</span></div>`;
 }
 function renderMx(){
-  const v=visible(); let h=`<thead><tr><th>Ind.</th><th>Indicador y área</th>${Q.map((t,i)=>`<th class="q${i===q?' on':''}" scope="col">${t}</th>`).join('')}</tr></thead><tbody>`;
+  const v=visible(); let h=`<thead><tr><th>Ind.</th><th>Indicador y área</th>${QV().map((t,i)=>`<th class="q${i===q?' on':''}" scope="col">${t}</th>`).join('')}</tr></thead><tbody>`;
   let ej=0;
   v.forEach(i=>{
-    if(i.eje!==ej){ej=i.eje;h+=`<tr class="eje"><td colspan="6">${esc(EJES[ej])}</td></tr>`}
+    if(i.eje!==ej){ej=i.eje;h+=`<tr class="eje"><td colspan="${2+abiertos()}">${esc(EJES[ej])}</td></tr>`}
     h+=`<tr><td class="id">${i.id}</td><td class="nm">${esc(i.nom)}<small>${esc(AREAS[i.area])} · ${esc(i.jef)} · meta ${pv(i,i.meta)} ${esc(i.u)}</small></td>`;
-    Q.forEach((t,qi)=>{const k=key(i.id,qi),c=calc(i,qi,AV[k]);const sel=open&&open.id===i.id&&open.q===qi;
+    QV().forEach((t,qi)=>{const k=key(i.id,qi),c=calc(i,qi,AV[k]);const sel=open&&open.id===i.id&&open.q===qi;
       h+=`<td><button class="cell${sel?' sel':''}" data-i="${i.id}" data-qq="${qi}" aria-label="${esc(i.id+' '+i.nom+', '+t+': '+(c?fmt(c.cum)+'% de cumplimiento':'sin captura'))}">${c?`<span><span class="dot d${c.c}"></span>${fmt(c.cum)}%</span><em>${pv(i,c.res)} de ${pv(i,c.prog)}</em>`:`<span><span class="dot dn"></span>Capturar</span><em>prog. ${pv(i,i.prog[qi])}</em>`}</button></td>`});
     h+='</tr>';
   });
@@ -384,14 +394,14 @@ function render(){renderBars();renderSum();renderMx();renderPanel()}
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.q){q=+b.dataset.q;try{sessionStorage.setItem('pat-q',q)}catch(_){}renderBars();renderSum();renderMx();return}
+  if(b.dataset.q){q=Math.min(+b.dataset.q,abiertos()-1);try{sessionStorage.setItem('pat-q',q)}catch(_){}renderBars();renderSum();renderMx();return}
   if(b.dataset.a){area=b.dataset.a;try{sessionStorage.setItem('pat-a',area)}catch(_){}if(open&&area!=='Todas'&&IND.find(x=>x.id===open.id).area!==area)open=null;render();return}
   if(b.dataset.tab){tab=b.dataset.tab;const pn=$('#pn');pn.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tab));$('#vw-ficha').hidden=tab!=='ficha';$('#vw-cap').hidden=tab!=='cap';pn.scrollTop=0;if(tab==='cap'){const f=$('#fr');f&&f.focus({preventScroll:true})}else $('#tb-ficha').focus();return}
   if(b.id==='xp'){await exportPDF(b);return}
   if(b.id==='cpw'||b.id==='lcp'){openPw();return}
   if(b.id==='pwx'){$('#pw').close();return}
   if(b.id==='lo'){SES=null;saveSes();location.reload();return}
-  if(b.dataset.i&&!allIds().includes(b.dataset.i))return;
+  if(b.dataset.i&&(!allIds().includes(b.dataset.i)||+b.dataset.qq>=abiertos()))return;
   if(b.dataset.i){open={id:b.dataset.i,q:+b.dataset.qq};tab='ficha';if(open.q!==q){q=open.q}render();$('#pn').scrollTop=0;setTimeout(()=>{const f=wide()?$('#fr'):$('#tb-ficha');f&&f.focus({preventScroll:true})},0);return}
   if(b.id==='cl'){closeM();return}
 });

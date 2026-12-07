@@ -39,6 +39,12 @@ const IND = {
 // Área de cat_usuarios → área de indicadores (null = todos)
 const SCOPE = { DATMP: null, AO: 'AO', AN: 'AN·AEP', AEP: 'AN·AEP', PSPPI: 'PSPPI' };
 const Q = ['T1', 'T2', 'T3', 'T4'];
+// Fecha en que se habilita la captura de cada trimestre (hora de la Ciudad de México). Debe coincidir con index.html.
+const APERTURA = ['2026-01-01', '2027-04-01', '2027-07-01', '2027-10-01'];
+function trimestresAbiertos() {
+  const hoy = Utilities.formatDate(new Date(), 'America/Mexico_City', 'yyyy-MM-dd');
+  return Math.max(1, APERTURA.filter(d => hoy >= d).length);
+}
 const COL_ALCANZADO = [12, 16, 20, 24]; // L, P, T, X
 const COL_ESTATUS = 29, COL_OBS = 31, COL_FECHA = 32; // AC, AE, AF
 const ENCABEZADOS = ['Clave', 'Indicador', 'Trimestre', 'Alcanzado', 'Avance cualitativo',
@@ -247,6 +253,7 @@ function guardar(rec, b) {
   if (!IND[id]) falla('dato', 'Indicador no válido.');
   if (!puedeVer(rec, id)) falla('permiso', 'Este indicador no está a tu cargo.');
   if (!(q >= 0 && q <= 3 && Math.floor(q) === q)) falla('dato', 'Trimestre no válido.');
+  if (q >= trimestresAbiertos()) falla('periodo', Q[q] + ' todavía no está habilitado para captura (se abre el ' + APERTURA[q].split('-').reverse().join('/') + ').');
   if (!isFinite(real) || real < 0) falla('dato', 'Captura el valor alcanzado (un número igual o mayor que cero).');
   const ahora = Date.now();
   const x = {
