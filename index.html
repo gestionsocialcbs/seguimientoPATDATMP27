@@ -199,7 +199,7 @@ body.locked #login{display:grid}
 </form></dialog>
 
 
-<script src="config.js"></script>
+<script src="config.js?v=20261207b"></script>
 <script>
 {
 const AREAS={PSPPI:'Planeación y Seguimiento de los PPI',AO:'Apoyo a la Operación','AN·AEP':'Normatividad · Análisis y Evaluación de Procesos',DATMP:'Todas las áreas (coordina la Titularidad)'};
@@ -236,7 +236,9 @@ const fmt=n=>Number.isFinite(n)?n.toLocaleString('es-MX',{maximumFractionDigits:
 const pv=(i,n)=>fmt(n)+(i.t==='pct'?'%':'');
 let user=null,canWrite=true;
 // Conexión con la API (Google Apps Script). La verificación de usuarios y contraseñas ocurre en el servidor.
-const API=(window.PAT_CONFIG&&window.PAT_CONFIG.API_URL)||'';
+// Respaldo: si config.js no carga o tiene un error, se usa esta dirección.
+const API_RESPALDO='https://script.google.com/macros/s/AKfycbz223uRPIytYD1kApg4qt3lI90yPM4WW8FVqw654UVa09aAQ4H_JC4UBB0UBPj8fwZ8/exec';
+const API=(()=>{const c=window.PAT_CONFIG&&window.PAT_CONFIG.API_URL;return c&&/^https:\/\/script\.google\.com\//.test(c)?c:API_RESPALDO})();
 const SCOPE={DATMP:null,AO:'AO',AN:'AN·AEP',AEP:'AN·AEP',PSPPI:'PSPPI'};
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem('pat-ses')||'null')}catch(_){}
 if(SES&&(!SES.token||!(SES.a in SCOPE)))SES=null;
