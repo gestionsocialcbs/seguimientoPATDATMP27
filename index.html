@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento PAT DATMP 2027</title>
+<meta name="description" content="Registro trimestral del avance de los indicadores del Programa Anual de Trabajo 2027 de la DATMP.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231E5B4F%22/%3E%3Cpath d=%22M8 22l5-6 4 3 7-9%22 stroke=%22%23E6D194%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: boletín institucional, sobrio; captura rápida para jefaturas, lectura clara para la titularidad.
+   IDEA: la cédula de seguimiento trimestral del PAT, convertida en una matriz viva indicador × trimestre.
+   PICTURE: la matriz de semáforos (11 indicadores × T1–T4) es el tablero y la puerta de captura.
+   COLOUR and TYPE: paleta del e-book PAT DATMP 2027: verde #1E5B4F, fondo profundo #16463C→#002F2A, oro #A57F2C/#E6D194, guinda #9B2247, crema #F5F1DF, tinta #161A1D; Manrope.
+   LAYOUT: título y resumen arriba, matriz a todo ancho, pantalla emergente con resumen y registro lado a lado (pestañas en móvil), bitácora al final. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFAF6,#06201c);--ink:light-dark(#161A1D,#eef2ef);--mut:light-dark(#4D4D4D,#a9b8b2);
+ --rule:light-dark(#D9CFAE,#1f4a41);--soft:light-dark(#F5F1DF,#0b2b25);--teal:light-dark(#1E5B4F,#8fc9b8);--tealbg:light-dark(#E8F0EE,#123a32);--gold:light-dark(#A57F2C,#E6D194);--guinda:#9B2247;
+ --g:light-dark(#1f7a4d,#4cc48a);--y:light-dark(#b07800,#e7b43c);--r:light-dark(#b3261e,#f0776e);--n:light-dark(#c7cbcf,#3a474c);
+ --card:light-dark(#ffffff,#0a2722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:radial-gradient(ellipse at 30% 0%,#16463C 0%,#002F2A 75%);color:#fff;border-bottom:4px solid #A57F2C;--teal:#E6D194;--rule:rgba(255,255,255,.2);--mut:rgba(255,255,255,.78);--ink:#fff}
+.top .seg button{color:#fff}.top .seg button[aria-pressed=true]{background:#fff;color:#1E5B4F}
+.top .sum b{color:#fff}.top :focus-visible{outline-color:#fff!important}
+.kick{color:var(--teal);font-weight:600;font-size:14px;margin:0 0 8px}
+.lede{color:var(--mut);max-width:70ch;margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 15px Manrope,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.cell:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.lbl{font-size:13px;color:var(--mut)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:26px;border-top:1px solid var(--rule)}
+.sum div{padding:14px 16px 4px 0}
+.sum b{display:block;font:700 clamp(28px,3.6vw,40px)/1 Manrope,sans-serif}
+.sum span{font-size:14px;color:var(--mut)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.dg{background:var(--g)}.dy{background:var(--y)}.dr{background:var(--r)}.dn{background:var(--n)}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+.warn{background:var(--tealbg);padding:10px 14px;border-radius:8px;font-size:14px;margin-top:16px}
+/* matriz */
+.mx{width:100%;border-collapse:collapse;margin-top:8px}
+.mx th{font:600 13px Manrope,sans-serif;color:var(--mut);text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)}
+.mx th.q{text-align:center;width:13%}
+.mx td{border-bottom:1px solid var(--rule);padding:10px 8px;vertical-align:middle}
+.eje td{background:var(--soft);font:600 14px Manrope,sans-serif;color:var(--teal);padding:8px}
+.nm{font-weight:600;line-height:1.3}.nm small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+.id{font:700 20px Manrope,sans-serif;color:var(--teal);width:52px}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font:600 15px Manrope,sans-serif;padding:4px}
+.cell:hover{border-color:var(--rule);background:var(--soft)}
+.cell.sel{border-color:var(--teal);background:var(--tealbg)}
+.cell em{font:400 12px Manrope,sans-serif;color:var(--mut);font-style:normal}
+.cur th.q.on{color:var(--teal)}
+/* panel */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:1100px){.layout.open{grid-template-columns:minmax(0,1fr) 480px}}
+.tabs{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:16px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--ink);font:600 15px Manrope,sans-serif;min-height:44px;cursor:pointer}
+.tabs button+button{border-left:1px solid var(--rule)}
+.tabs button[aria-selected=true]{background:var(--teal);color:var(--bg)}
+.fi{font-size:15px}
+.fi h3{font:600 14px Manrope,sans-serif;color:var(--teal);margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--rule)}
+.fi dl{margin:0;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 14px}
+.fi dt{color:var(--mut);font-size:13px;padding-top:2px}.fi dd{margin:0;line-height:1.45}
+.fi .src{font-size:13px;color:var(--mut);margin:14px 0 0}
+.fi .formula{margin:14px 0 0;padding:12px 14px;background:var(--soft);border-radius:10px;text-align:center}
+.fi .formula .ln{border-top:1px solid var(--ink);margin:4px 8%;padding-top:4px}
+.fi .mt{display:flex;gap:18px;justify-content:center;margin-top:8px;font-size:14px}.fi .mt b{font:700 22px Manrope,sans-serif;color:var(--teal)}
+.pq{width:100%;border-collapse:collapse;font-size:14px}.pq th,.pq td{border:1px solid var(--rule);padding:5px 6px;text-align:center}.pq th{color:var(--mut);font-weight:600}
+.rx{font-size:15px;margin-top:16px}
+.rx .rq{margin:0;font-weight:500;line-height:1.45}
+.rx .formula{margin:12px 0 0;padding:10px 14px;background:var(--soft);border-radius:10px;text-align:center;font-size:14px}
+.rx .formula .ln{border-top:1px solid var(--ink);margin:4px 8%;padding-top:4px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kp div{border-top:2px solid var(--teal);padding-top:6px}.kp b{display:block;font:700 26px/1.1 Manrope,sans-serif}.kp span{font-size:13px;color:var(--mut)}
+.rx dl{margin:0;display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:8px 14px}
+.rx dt{color:var(--mut);font-size:13px;padding-top:2px}.rx dd{margin:0;line-height:1.45}
+details.fi{margin-top:18px;border-top:1px solid var(--rule)}
+@media(max-width:600px){.rx dl{grid-template-columns:1fr;gap:2px}.rx dd{margin-bottom:8px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px}
+@media(max-width:600px){.fi dl{grid-template-columns:1fr;gap:2px}.fi dd{margin-bottom:8px}}
+.panel{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.panel::backdrop{background:rgba(10,20,22,.55)}
+.mh{position:sticky;top:0;z-index:2;background:var(--card);padding:20px 24px 14px;border-bottom:1px solid var(--rule)}
+.mb{padding:4px 24px 24px}
+@media(min-width:900px){.mb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}
+ .tabs,.tocap{display:none!important}#vw-ficha[hidden],#vw-cap[hidden]{display:block}
+ #vw-cap{border-left:1px solid var(--rule);padding-left:32px}
+ #vw-cap::before{content:"Registro del avance";display:block;font:600 14px Manrope,sans-serif;color:var(--teal);margin:16px 0 0}}
+@media(max-width:600px){.panel{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}.mh{padding:16px}.mb{padding:4px 16px 24px}}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.x{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.meta{font-size:14px;color:var(--mut);margin:8px 0 0}
+.frm{margin:14px 0;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:14px}
+.frm .ln{border-top:1px solid var(--ink);margin:4px 0;padding-top:4px}
+.f{display:block;margin-top:14px}
+.f span{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.f i{font-style:normal;font-weight:400;color:var(--mut)}
+input,textarea,select{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-top:18px;padding:14px;border-radius:12px;border:1px solid var(--rule)}
+.res b{font:700 38px/1 Manrope,sans-serif;grid-row:span 2}
+.meter{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--teal)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:var(--bg);font:600 15px Manrope,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em}
+.err{color:var(--r)}
+.who{font-size:13px;color:var(--mut);margin-top:12px}
+.hist{list-style:none;padding:0;margin:14px 0 0}
+.hist li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.hist time{color:var(--mut);font-size:14px;white-space:nowrap}
+details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.mx .nm small{display:none}.id{width:36px;font-size:16px}.mx th,.mx td{padding:8px 3px}.cell{min-height:50px;font-size:14px}.hist li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .4s ease}}
+body.locked>:not(#login):not(script):not(dialog){display:none!important}
+#login{display:none;min-height:100vh;place-items:center;padding:24px max(5vw,16px);background:radial-gradient(ellipse at center,#16463C 0%,#002F2A 70%)}
+body.locked #login{display:grid}
+#login form{width:min(420px,100%);border:0;border-top:5px solid #A57F2C;border-radius:14px;padding:28px;background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#login .kick{color:var(--gold)}
+#login h1{font-size:clamp(24px,3vw,30px);margin:6px 0 6px}
+#login .btn{width:100%;margin-top:20px}
+.ses{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--mut)}
+.ses strong{color:var(--ink)}
+.lnk{background:none;border:0;padding:0;min-height:44px;color:var(--teal);font:600 14px Manrope,sans-serif;cursor:pointer;text-decoration:underline}
+.pwd{width:min(480px,calc(100vw - 32px))}
+.pwd form{padding:24px}
+.pwd h2{font-size:22px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;min-height:44px}.chk input{width:22px;min-height:22px}
+.hint{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
+.ses .warn{background:var(--gold);color:#002F2A;border-radius:999px;padding:4px 12px;font-weight:600}
+.ses .lnk{color:#E6D194}
+.ses .btn.sm{min-height:36px;padding:0 14px;font-size:14px;color:#fff;border-color:rgba(255,255,255,.6)}.ses .btn.sm:hover{background:rgba(255,255,255,.12)}
+.exp{margin-left:auto}.btn.gold{background:#A57F2C;border-color:#A57F2C;color:#fff}.btn.gold:hover{background:#8c6b23}.btn.gold:disabled{opacity:.6;cursor:wait}
+.top #xm{color:#E6D194;margin:6px 0 0}
+@media(max-width:700px){.exp{margin-left:0;width:100%}.exp .btn{width:100%}}
+</style>
+</head>
+<body class="locked">
+<main id="login"><form id="lf" novalidate autocomplete="on">
+  <p class="kick">Programa Anual de Trabajo 2027 · DATMP</p>
+  <h1>Seguimiento de indicadores</h1>
+  <p class="note">Entra con tu usuario y contraseña del catálogo de responsables. Verás solo los indicadores a tu cargo.</p>
+  <label class="f"><span>Usuario</span><input id="lu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido" required></label>
+  <label class="f"><span>Contraseña</span><input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn" id="lb" type="submit">Entrar</button>
+  <button class="btn ghost" id="lcp" type="button" style="width:100%;margin-top:10px">Cambiar contraseña</button>
+  <p class="msg" id="lm" role="alert"></p>
+  <p class="lbl">Tu contraseña inicial es tu matrícula. Cámbiala con el botón «Cambiar contraseña». Si la olvidas, pide a la administración del sistema que la restablezca.</p>
+</form></main>
+<header class="band top"><div class="wrap">
+  <div class="ses" id="ses"></div>
+  <p class="kick">Programa Anual de Trabajo 2027 · DATMP · Seguimiento trimestral</p>
+  <h1 id="ttl">Registro de avance de los indicadores del Programa</h1>
+  <p class="lede">Cada jefatura captura lo alcanzado al cierre de cada trimestre, con la misma programación de la hoja «Control de indicadores PAT DATMP 2027». Toca una celda de la matriz: se abre una ventana con el resumen del indicador y el registro de su avance; el semáforo se calcula con los parámetros de la ficha técnica.</p>
+  <div class="bar">
+    <div><div class="lbl" id="lq">Trimestre</div><div class="seg" role="group" aria-labelledby="lq" id="qs"></div></div>
+    <div><div class="lbl" id="la">Área responsable</div><div class="seg" role="group" aria-labelledby="la" id="as"></div></div>
+    <div class="exp"><div class="lbl">Reporte</div><button class="btn gold" id="xp" type="button">Exportar reporte PDF</button></div>
+  </div>
+  <p class="msg" id="xm" role="status"></p>
+  <div class="sum" id="sum"></div>
+  <div id="state" class="note" role="status">Conectando con el registro compartido…</div>
+</div></header>
+
+<main class="band"><div class="wrap layout" id="lay">
+  <section>
+    <div class="scroll">
+      <table class="mx" id="mx" aria-label="Matriz de seguimiento por indicador y trimestre"></table>
+    </div>
+    <p class="note"><span class="dot dg"></span>Verde · <span class="dot dy"></span>Amarillo · <span class="dot dr"></span>Rojo · <span class="dot dn"></span>Sin captura. El porcentaje es el cumplimiento contra lo programado al trimestre.</p>
+  </section>
+  
+</div></main>
+<dialog class="panel" id="pn" aria-labelledby="pt"></dialog>
+<dialog class="panel pwd" id="pw" aria-labelledby="pwt"><form id="pwf" novalidate>
+  <h2 id="pwt">Cambiar contraseña</h2>
+  <p class="note" id="pwu"></p>
+  <label class="f" id="pul"><span>Usuario</span><input id="pu" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido"></label>
+  <label class="f"><span>Contraseña actual</span><input id="pc" type="password" autocomplete="current-password" required></label>
+  <label class="f"><span>Nueva contraseña</span><input id="pa" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pah"><small class="hint" id="pah">Al menos 8 caracteres. No uses tu matrícula.</small></label>
+  <label class="f"><span>Confirma la nueva contraseña</span><input id="pb" type="password" autocomplete="new-password" required></label>
+  <label class="chk"><input type="checkbox" id="pv"> Mostrar contraseñas</label>
+  <div class="act"><button class="btn" id="pok" type="submit">Guardar contraseña</button><button class="btn ghost" id="pwx" type="button">Cancelar</button></div>
+  <p class="msg" id="pwm" role="status"></p>
+</form></dialog>
+
+
+<script src="config.js"></script>
+<script>
+{
+const AREAS={PSPPI:'Planeación y Seguimiento de los PPI',AO:'Apoyo a la Operación','AN·AEP':'Normatividad · Análisis y Evaluación de Procesos',DATMP:'Todas las áreas (coordina la Titularidad)'};
+const EJES={1:'Eje 1 · Normatividad y acompañamiento técnico',2:'Eje 2 · Servicios digitales centrados en la persona usuaria',3:'Eje 3 · Gestión por resultados, datos y presupuesto',4:'Eje 4 · Infraestructura social segura y aprovechada'};
+const STD=[80,50,false], NOR=[80,60,true]; // [verde, amarillo, umbral inclusivo]
+// Alineado a la hoja «Control de indicadores PAT DATMP 2027» (Drive), filas 6 a 16.
+// t: acum = acumulado al trimestre · per = valor del trimestre · pct = porcentaje acumulado
+const MDP='C.P. Marisol Díaz Moreno', RCR='Lic. Ramón Carlos Regalado Colín', NAE='Ing. Judith Delfina Ramírez Martínez · Mtro. Armando Pérez Contreras';
+const IND=[
+ {id:'1.1',eje:1,area:'PSPPI',jef:MDP,nom:'Consolidación normativa de la CEPPI-BS',u:'fases',t:'acum',meta:3,prog:[1,2,3,3],conf:1,ver:'Oficios de gestión para cada una de las fases',sem:STD},
+ {id:'1.2',eje:1,area:'PSPPI',jef:MDP,nom:'Fichas técnicas arquitectónicas de locales, áreas y servicios',u:'fichas técnicas',t:'acum',meta:8,prog:[2,4,6,8],conf:1,ver:'Fichas técnicas concluidas',sem:STD},
+ {id:'1.3',eje:1,area:'DATMP',jef:'Lic. Sergio Daniel Salinas Sosa',nom:'Seminario Virtual de Capacitación y Actualización',u:'Departamentos de Prestaciones Sociales',t:'acum',meta:35,prog:[9,18,27,35],conf:1,ver:'Registro de participación por Departamento de Prestaciones Sociales',sem:STD},
+ {id:'1.4',eje:1,area:'AN·AEP',jef:NAE,nom:'Cumplimiento de visitas de acompañamiento programadas',u:'UOPSI visitadas',t:'per',meta:20,prog:[5,5,5,5],ver:'Programa de visitas, agendas autorizadas, cédulas de visita y reportes de acompañamiento',sem:NOR},
+ {id:'1.5',eje:1,area:'AN·AEP',jef:NAE,nom:'Cumplimiento de la revisión de expedientes programada',u:'expedientes revisados',t:'per',meta:400,prog:[100,100,100,100],ver:'Cédulas de autoevaluación y concentrados de resultados',sem:NOR},
+ {id:'2.1',eje:2,area:'AO',jef:RCR,nom:'Inscripción en línea',u:'de inscripciones en línea',t:'pct',meta:20,prog:[5,10,15,20],ver:'Reporte de inscripciones en línea del portal de Bienestar Social y SIPSI',sem:STD},
+ {id:'3.1',eje:3,area:'AO',jef:RCR,nom:'Tablero único y semáforo mensual',u:'cortes emitidos en tiempo',t:'per',meta:12,prog:[3,3,3,3],ver:'Cortes mensuales del tablero publicados',sem:STD},
+ {id:'3.2',eje:3,area:'AO',jef:RCR,nom:'Inscripciones en Municipios Prioritarios',u:'de inscripciones programadas realizadas',t:'pct',meta:100,prog:[25,50,75,100],ver:'Reporte de inscripciones del SIPSI por municipio',sem:STD},
+ {id:'3.3',eje:3,area:'AO',jef:RCR,nom:'Automatización de la programación CTPAA/PAA',u:'etapas',t:'acum',meta:4,prog:[1,2,3,4],ver:'Actas de liberación de cada etapa y reporte de la programación CTPAA/PAA en el SIPSI',sem:STD},
+ {id:'4.1',eje:4,area:'PSPPI',jef:MDP,nom:'Recalendarización de proyectos de espacios acuáticos',u:'proyectos',t:'acum',meta:4,prog:[1,2,3,4],conf:1,ver:'Registros vigentes en el Sistema de Cartera de Inversión de la SHCP',sem:STD},
+ {id:'4.2',eje:4,area:'PSPPI',jef:MDP,nom:'Instalación de CCTV en los OOAD',u:'OOAD',t:'acum',meta:15,prog:[4,8,12,15],conf:1,ver:'Actas de entrega e instalación de los CCTV en los OOAD autorizados',sem:STD}
+];
+const COL=['L','P','T','X'], DEC='.';
+const PT_URL='https://gestionsocialcbs.github.io/pat-datmp-2027-ebook/';
+// Fichas técnicas tomadas del Programa de Trabajo DATMP 2027 (sección 07, págs. 34–44)
+const FICHA={"1.1":{"origen":"APSPPI","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Planeación y Seguimiento de los PPI","programa":"Comité de Evaluación de Programas y Proyectos de Inversión de Bienestar Social (CEPPI-BS)","descripcion":"La CEPPI-BS opera como filtro estratégico para la inversión física en materia de Bienestar Social. En 2027 se formalizará su procedimiento mediante un proceso técnico-legal de tres fases ante la DPES.","objetivo":"Formalizar la CEPPI-BS y su procedimiento mediante la conclusión de las tres fases del proceso técnico-legal (integración de la propuesta, revisión y visto bueno del Área de Normatividad y envío de la solicitud de validación) para su aprobación ante la DPES.","metas":"Concluir en 2027 las tres fases para la formalización de la solicitud de aprobación técnica y legal del procedimiento de la CEPPI-BS.","accion":"Consolidación normativa de la CEPPI-BS","num":"Fases concluidas para la formalización de la solicitud de aprobación técnica y legal del procedimiento de la CEPPI-BS","den":"Total de fases para la formalización del procedimiento de la CEPPI-BS","metaNom":"3 fases","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«el uso eficiente y transparente de los recursos públicos es indispensable para mantener la sostenibilidad del sistema» (6.3); «optimizando los recursos, digitalizando trámites y reforzando la infraestructura social» (6.4).","bsc":"P6 · C1 · H4.","cobertura":"Nivel Central y OOAD","ejeCentral":"Transversal a los ejes 1, 2 y 3: prioriza la inversión en las UOPSI que sostienen su oferta.","valor":"Inversión física en Bienestar Social priorizada con criterios técnicos y normativos homologados.","nombre":"Consolidación normativa de la CEPPI-BS","calculo":"(Fases concluidas para la formalización de la solicitud de aprobación técnica y legal del procedimiento de la CEPPI-BS / Total de fases para la formalización del procedimiento de la CEPPI-BS) * 100","objInd":"Formalizar la CEPPI-BS y su procedimiento mediante la conclusión de las tres fases del proceso técnico-legal (integración de la propuesta, revisión y visto bueno del Área de Normatividad y envío de la solicitud de validación) para su aprobación ante la DPES.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"Nivel Central","frec":"Trimestral","areaInd":"DATMP · Área de Planeación y Seguimiento de los PPI","lineaBase":"No disponible","metaAnual":"3 fases","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Oficios de gestión para cada una de las fases.","pag":"34"},"1.2":{"origen":"APSPPI","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Planeación y Seguimiento de los PPI","programa":"Criterios técnicos para el remozamiento de las UOPSI","descripcion":"Elaboración, con las Divisiones Normativas de la CBS, de fichas técnicas arquitectónicas para ocho locales, áreas y servicios preponderantes en las UOPSI.","objetivo":"Brindar a los OOAD los elementos técnicos y arquitectónicos para el remozamiento de los espacios de forma homogénea, ordenada y eficiente, en conjunto con las Divisiones Normativas.","metas":"Concluir ocho fichas técnicas arquitectónicas durante 2027.","accion":"Fichas técnicas arquitectónicas de locales, áreas y servicios","num":"Fichas técnicas concluidas trimestralmente","den":"Total de fichas técnicas a realizar en el año","metaNom":"8 fichas","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«optimizando los recursos, digitalizando trámites y reforzando la infraestructura social» (6.4).","bsc":"P6 · C1 · H4.","cobertura":"DATMP y Divisiones Normativas de la CBS","ejeCentral":"Transversal a los ejes 1, 2 y 3: espacios adecuados para la oferta de los tres ejes.","valor":"Criterios arquitectónicos homologados para un remozamiento ordenado y uniforme de las UOPSI.","nombre":"Fichas técnicas arquitectónicas de locales, áreas y servicios","calculo":"(Fichas técnicas concluidas trimestralmente / Total de fichas técnicas a realizar en el año) * 100","objInd":"Brindar a los OOAD los elementos técnicos y arquitectónicos para el remozamiento de los espacios de forma homogénea, ordenada y eficiente, en conjunto con las Divisiones Normativas.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"Nivel Central","frec":"Trimestral","areaInd":"DATMP · Área de Planeación y Seguimiento de los PPI","lineaBase":"No disponible","metaAnual":"8 fichas","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Fichas técnicas concluidas.","pag":"35"},"1.3":{"origen":"Seminario","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Todas","programa":"Seminario Virtual de Capacitación y Actualización","descripcion":"Seminario virtual para los 35 Departamentos de Prestaciones Sociales; retoma el Encuentro virtual 2026.","objetivo":"Fortalecer las capacidades técnicas, normativas y operativas del personal operativo y administrativo de los Departamentos de Prestaciones Sociales de los OOAD, mediante el Seminario Virtual de Capacitación y Actualización, para promover la correcta ejecución de los procesos institucionales, la estandarización de criterios, la mejora continua y el uso adecuado del SIPSI.","metas":"Participación de los 35 Departamentos de Prestaciones Sociales en 2027.","accion":"Seminario Virtual de Capacitación y Actualización","num":"Número de Departamentos de Prestaciones Sociales que participaron en el seminario","den":"35 Departamentos de Prestaciones Sociales","metaNom":"35 DPS","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«mejora continua de los procesos, además de una gestión eficiente del gasto, el control interno y la planeación» (6.5).","bsc":"P6 · C1 · H4.","cobertura":"35 Departamentos de Prestaciones Sociales","ejeCentral":"Transversal a los ejes 1, 2 y 3: DPS capacitados para programar y operar la oferta.","valor":"Criterios estandarizados y capacidades fortalecidas en los 35 DPS para operar procesos y SIPSI.","nombre":"Seminario Virtual de Capacitación y Actualización","calculo":"(Número de Departamentos de Prestaciones Sociales que participaron en el seminario / 35 Departamentos de Prestaciones Sociales) * 100","objInd":"Fortalecer las capacidades técnicas, normativas y operativas del personal operativo y administrativo de los Departamentos de Prestaciones Sociales de los OOAD, mediante el Seminario Virtual de Capacitación y Actualización, para promover la correcta ejecución de los procesos institucionales, la estandarización de criterios, la mejora continua y el uso adecuado del SIPSI.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"35 OOAD","frec":"Trimestral","areaInd":"DATMP","lineaBase":"No disponible","metaAnual":"35 DPS","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Registro de participación por Departamento de Prestaciones Sociales.","pag":"36"},"1.4":{"origen":"Proyecto N1","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Normatividad y Área de Análisis y Evaluación de Procesos","programa":"Control de expedientes · autoevaluación en las UOPSI","descripcion":"Proyecto institucional 2027: visitas a UOPSI para revisar expedientes con la cédula de autoevaluación y orientar al personal en su integración, resguardo y control.","objetivo":"Medir el cumplimiento de las visitas realizadas respecto de las previstas para el ejercicio.","metas":"Visitar 20 UOPSI en 2027 (10% del universo de 197), cinco por trimestre.","accion":"Visitas de acompañamiento a UOPSI","num":"Núm. de UOPSI visitadas en el periodo","den":"Núm. de UOPSI programadas para visita en el periodo","metaNom":"20 UOPSI","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«mejora continua de los procesos, además de una gestión eficiente del gasto, el control interno y la planeación» (6.5).","bsc":"C1 · P6 (N1). Proyecto institucional 2027.","cobertura":"20 UOPSI (10% del universo de 197)","ejeCentral":"Transversal a los ejes 1, 2 y 3: registro correcto de la población atendida.","valor":"Orienta en sitio al personal de las UOPSI en la integración, resguardo y control de expedientes.","nombre":"Porcentaje de cumplimiento de visitas de acompañamiento programadas","calculo":"(Núm. de UOPSI visitadas en el periodo / Núm. de UOPSI programadas para visita en el periodo) * 100","objInd":"Medir el cumplimiento de las visitas realizadas respecto de las previstas para el ejercicio.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"UOPSI","frec":"Trimestral","areaInd":"DATMP · Área de Normatividad y Área de Análisis y Evaluación de Procesos","lineaBase":"No disponible","metaAnual":"20 UOPSI","comport":"Ascendente, Nominal","sem":["≥ 80%","60% – \u003c 80%","\u003c 60%"],"verif":"Programa de visitas, agendas autorizadas, cédulas de visita y reportes de acompañamiento.","pag":"37"},"1.5":{"origen":"Proyecto N1","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Normatividad y Área de Análisis y Evaluación de Procesos","programa":"Control de expedientes · autoevaluación en las UOPSI","descripcion":"Durante las visitas de acompañamiento se revisarán 20 expedientes por UOPSI con la cédula de autoevaluación.","objetivo":"Medir el avance de la revisión documental respecto de los expedientes establecidos como meta.","metas":"Revisar 400 expedientes en 2027, 100 por trimestre.","accion":"Revisión de expedientes de inscripción","num":"Núm. de expedientes revisados en el periodo","den":"Núm. de expedientes programados en el periodo","metaNom":"400 expedientes","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«asegurando que más personas puedan ejercer sus derechos sin barreras económicas o administrativas» (6.3); «mejora continua de los procesos, además de una gestión eficiente del gasto, el control interno y la planeación» (6.5).","bsc":"C1 · P6 (N1). Proyecto institucional 2027.","cobertura":"400 expedientes · 20 por UOPSI visitada","ejeCentral":"Transversal a los ejes 1, 2 y 3: evidencia documental confiable de la población atendida en los tres ejes.","valor":"Verifica la calidad documental de los expedientes de inscripción y genera evidencia para la mejora continua de los procesos.","nombre":"Porcentaje de cumplimiento de la revisión de expedientes programada","calculo":"(Núm. de expedientes revisados en el periodo / Núm. de expedientes programados en el periodo) * 100","objInd":"Medir el avance de la revisión documental respecto de los expedientes establecidos como meta.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"UOPSI","frec":"Trimestral","areaInd":"DATMP · Área de Normatividad y Área de Análisis y Evaluación de Procesos","lineaBase":"No disponible","metaAnual":"400 expedientes","comport":"Ascendente, Nominal","sem":["≥ 80%","60% – \u003c 80%","\u003c 60%"],"verif":"Cédulas de autoevaluación y concentrados de resultados.","pag":"38"},"2.1":{"origen":"AO","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Apoyo a la Operación","programa":"Inscripción en línea por la página de Bienestar Social","descripcion":"Las inscripciones a cursos normados por la CBS se realizan cada vez más en la página de Bienestar Social. En el Curso Vacacional 2026, el 42.5% de las inscripciones fue en línea.","objetivo":"Impulsar las inscripciones a los cursos normados por la CBS mediante la página de Bienestar Social, para modernizar el trámite, eliminar filas y reducir el tiempo del proceso.","metas":"Alcanzar en 2027 el 20% de inscripciones en línea, con metas acumuladas de 5%, 10%, 15% y 20% por trimestre.","accion":"Inscripción en línea","num":"Número de inscripciones a cursos en línea","den":"Número total de inscripciones a cursos","metaNom":"20%","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«asegurando que más personas puedan ejercer sus derechos sin barreras económicas o administrativas» (6.3); «optimizando los recursos, digitalizando trámites y reforzando la infraestructura social» (6.4).","bsc":"P1 · P2 · P5.","cobertura":"35 OOAD","ejeCentral":"Eje 1. Juventudes y Eje 3. Educación y Difusión Comunitaria: acceso digital a la oferta de cursos para la población joven y la comunidad.","valor":"Moderniza el trámite de inscripción: elimina filas y reduce el tiempo del proceso para la persona usuaria.","nombre":"Inscripción en línea","calculo":"(Número de inscripciones a cursos en línea / Número total de inscripciones a cursos) * 100","objInd":"Impulsar las inscripciones a los cursos normados por la CBS mediante la página de Bienestar Social, para modernizar el trámite, eliminar filas y reducir el tiempo del proceso.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"35 OOAD","frec":"Trimestral","areaInd":"DATMP · Área de Apoyo a la Operación","lineaBase":"No disponible","metaAnual":"20%","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Reporte de inscripciones en línea del portal de Bienestar Social y SIPSI.","pag":"39"},"3.1":{"origen":"Obj. 2.1","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Apoyo a la Operación","programa":"Tablero único y semáforo mensual del Nuevo Modelo","descripcion":"Tablero del Modelo con tres familias de indicadores —aprovechamiento, población y contenido, captación y resultado— con corte y semáforo mensual por OOAD y UOPSI.","objetivo":"Emitir cada mes el corte y semáforo por OOAD y UOPSI, para que la Representación de PS reporte su avance y la Coordinación revise metas trimestralmente.","metas":"Emitir en tiempo los 12 cortes mensuales de 2027.","accion":"Tablero único y semáforo mensual","num":"Cortes y semáforos emitidos en tiempo","den":"12 cortes programados","metaNom":"12 cortes","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«el uso eficiente y transparente de los recursos públicos es indispensable para mantener la sostenibilidad del sistema» (6.3); «mejora continua de los procesos, además de una gestión eficiente del gasto, el control interno y la planeación» (6.5).","bsc":"P3 · P4 · C2 · H2.","cobertura":"35 OOAD","ejeCentral":"Transversal a los ejes 1, 2 y 3: corte y semáforo mensual del avance de la oferta de los tres ejes.","valor":"Información mensual y oportuna por OOAD y UOPSI para la toma de decisiones y la revisión trimestral de metas.","nombre":"Tablero único y semáforo mensual","calculo":"(Cortes y semáforos emitidos en tiempo / 12 cortes programados) * 100","objInd":"Emitir cada mes el corte y semáforo por OOAD y UOPSI, para que la Representación de PS reporte su avance y la Coordinación revise metas trimestralmente.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"35 OOAD y UOPSI","frec":"Mensual","areaInd":"DATMP · Área de Apoyo a la Operación","lineaBase":"No disponible","metaAnual":"12 cortes","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Cortes mensuales del tablero publicados.","pag":"40"},"3.2":{"origen":"AO","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Apoyo a la Operación","programa":"Atención en Municipios Prioritarios","descripcion":"Los Lineamientos de Operación establecen la intervención de las UOPSI en 61 municipios prioritarios; hay presencia institucional en 44 de ellos y en 21 de 22 OOAD.","objetivo":"Dar seguimiento al cumplimiento de las inscripciones programadas para el ejercicio 2027 en los Municipios Prioritarios.","metas":"Cumplir el 100% de las inscripciones programadas, con metas acumuladas de 25%, 50%, 75% y 100% por trimestre.","accion":"Inscripciones en Municipios Prioritarios","num":"Inscripciones realizadas en Municipios Prioritarios","den":"Inscripciones programadas en Municipios Prioritarios","metaNom":"44 de 61 municipios","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«el acceso equitativo a las prestaciones económicas y sociales del IMSS es fundamental para mejorar la calidad de vida de las personas» (6.3).","bsc":"P3 · C2.","cobertura":"44 municipios prioritarios","ejeCentral":"Eje 2. Intervención en Municipios Prioritarios.","valor":"Asegura la atención comprometida en los Municipios Prioritarios, eje prioritario de la Presidencia de la República.","nombre":"Inscripciones en Municipios Prioritarios","calculo":"(Inscripciones realizadas en Municipios Prioritarios / Inscripciones programadas en Municipios Prioritarios) * 100","objInd":"Dar seguimiento al cumplimiento de las inscripciones programadas para el ejercicio 2027 en los Municipios Prioritarios.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"21 OOAD","frec":"Trimestral","areaInd":"DATMP · Área de Apoyo a la Operación","lineaBase":"No disponible","metaAnual":"44 de 61 municipios","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Reporte de inscripciones del SIPSI por municipio.","pag":"41"},"3.3":{"origen":"Nuevo proyecto 2027","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Apoyo a la Operación","programa":"Automatización de la programación CTPAA/PAA en el SIPSI","descripcion":"Registro automatizado de la programación anual de cursos, talleres y actividades (CTPAA/PAA) en el SIPSI, para evitar duplicidades y deficiencias en los registros. Antes se proponía como nuevo proyecto 2027.","objetivo":"Automatizar la programación CTPAA/PAA de los 35 OOAD para contar con registros únicos, completos y confiables.","metas":"Concluir en 2027 las 4 etapas del proyecto: diagnóstico, desarrollo, piloto y liberación.","accion":"Automatización de la programación CTPAA/PAA","num":"Etapas del proyecto concluidas","den":"Etapas programadas (4)","metaNom":"4 etapas","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«asegurando que más personas puedan ejercer sus derechos sin barreras económicas o administrativas» (6.3); «mejora continua de los procesos, además de una gestión eficiente del gasto, el control interno y la planeación» (6.5).","bsc":"P4 · R3.","cobertura":"35 OOAD","ejeCentral":"Transversal a los ejes 1, 2 y 3: programación anual de la oferta de los tres ejes registrada sin duplicidades en el SIPSI.","valor":"Registros únicos, completos y confiables de la programación anual, en congruencia con los CTPAA 2027.","nombre":"Automatización de la programación CTPAA/PAA","calculo":"(Etapas del proyecto concluidas / Etapas programadas (4)) * 100","objInd":"Automatizar la programación CTPAA/PAA de los 35 OOAD para contar con registros únicos, completos y confiables.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"35 OOAD","frec":"Trimestral","areaInd":"DATMP · Área de Apoyo a la Operación","lineaBase":"No disponible","metaAnual":"4 etapas","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Actas de liberación de cada etapa y reporte de la programación CTPAA/PAA en el SIPSI.","pag":"42"},"4.1":{"origen":"APSPPI","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Planeación y Seguimiento de los PPI","programa":"Cartera de inversión · espacios acuáticos","descripcion":"Ante la falta de asignación en el Programa K007 del APEF 2027, los proyectos de inversión vigentes orientados a la infraestructura acuática se recalendarizarán a partir de 2028.","objetivo":"Tramitar la asignación de recursos mediante la recalendarización de los proyectos de inversión vigentes orientados a la mejora de la infraestructura acuática existente.","metas":"Recalendarizar los cuatro proyectos vigentes en la Cartera de la SHCP.","accion":"Recalendarización de proyectos de espacios acuáticos","num":"Proyectos con alcance en espacios acuáticos recalendarizados en la Cartera de la SHCP","den":"Proyectos vigentes con alcance en espacios acuáticos programados a recalendarizar","metaNom":"4 proyectos","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«el uso eficiente y transparente de los recursos públicos es indispensable para mantener la sostenibilidad del sistema» (6.3); «optimizando los recursos, digitalizando trámites y reforzando la infraestructura social» (6.4).","bsc":"R1 · C4.","cobertura":"4 UOPSI","ejeCentral":"Eje 1. Juventudes: infraestructura acuática para la práctica deportiva.","valor":"Preserva el financiamiento de los proyectos acuáticos ante la falta de asignación en el K007 2027.","nombre":"Recalendarización de proyectos de espacios acuáticos","calculo":"(Proyectos con alcance en espacios acuáticos recalendarizados en la Cartera de la SHCP / Proyectos vigentes con alcance en espacios acuáticos programados a recalendarizar) * 100","objInd":"Tramitar la asignación de recursos mediante la recalendarización de los proyectos de inversión vigentes orientados a la mejora de la infraestructura acuática existente.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"4 UOPSI","frec":"Trimestral","areaInd":"DATMP · Área de Planeación y Seguimiento de los PPI","lineaBase":"No disponible","metaAnual":"4 proyectos","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Registros vigentes en el Sistema de Cartera de Inversión de la SHCP con calendarización a partir de 2028.","pag":"43"},"4.2":{"origen":"APSPPI","estrategia":"No aplica","linea":"No aplica","area":"DATMP · Área de Planeación y Seguimiento de los PPI","programa":"Seguimiento al suministro de cámaras de videovigilancia (CCTV)","descripcion":"Seguimiento a la instalación de sistemas de videovigilancia en los OOAD con requerimiento documentado (PAO 2027) ante la Coordinación Técnica de Seguridad y Resguardo de Inmuebles.","objetivo":"Dar seguimiento a la instalación de los sistemas de videovigilancia para proteger a las personas usuarias, al personal y los bienes institucionales.","metas":"Que los 15 OOAD con asignación presupuestal reporten la instalación de cámaras en 2027.","accion":"Instalación de CCTV en los OOAD","num":"OOAD que reportan la instalación de cámaras durante 2027","den":"OOAD con asignación de presupuesto para cámaras en 2027","metaNom":"15 OOAD","metaPct":"100%","alineacion":"PIIMSS 2025–2030 · Objetivo 3. Ampliar la cobertura de seguridad social y el acceso equitativo a prestaciones económicas y sociales de la población usuaria.","relevancia":"«optimizando los recursos, digitalizando trámites y reforzando la infraestructura social» (6.4).","bsc":"R1 · C4.","cobertura":"OOAD","ejeCentral":"Transversal a los ejes 1, 2 y 3: entornos seguros para la población usuaria.","valor":"Protege a las personas usuarias, al personal y los bienes institucionales en las UOPSI.","nombre":"Instalación de CCTV en los OOAD","calculo":"(OOAD que reportan la instalación de cámaras durante 2027 / OOAD con asignación de presupuesto para cámaras en 2027) * 100","objInd":"Dar seguimiento a la instalación de los sistemas de videovigilancia para proteger a las personas usuarias, al personal y los bienes institucionales.","tipo":"Eficacia","nivel":"Gestión","unidad":"Porcentual","desag":"15 OOAD","frec":"Trimestral","areaInd":"DATMP · Área de Planeación y Seguimiento de los PPI","lineaBase":"No disponible","metaAnual":"15 OOAD","comport":"Ascendente, Nominal","sem":["> 80%","> 50% – ≤ 80%","≤ 50%"],"verif":"Actas de entrega e instalación de los CCTV en los OOAD autorizados.","pag":"44"}};
+let tab='ficha',flash='';
+const busy=()=>{const a=document.activeElement;return !!a&&$('#pn').contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)};
+const wide=()=>matchMedia('(min-width:900px)').matches;
+const Q=['T1','T2','T3','T4'], QL=['Ene–mar','Abr–jun','Jul–sep','Oct–dic'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=(id,q)=>id.replace('.','-')+'_T'+(q+1);
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('es-MX',{maximumFractionDigits:1}):'—';
+const pv=(i,n)=>fmt(n)+(i.t==='pct'?'%':'');
+let user=null,canWrite=true;
+// Conexión con la API (Google Apps Script). La verificación de usuarios y contraseñas ocurre en el servidor.
+const API=(window.PAT_CONFIG&&window.PAT_CONFIG.API_URL)||'';
+const SCOPE={DATMP:null,AO:'AO',AN:'AN·AEP',AEP:'AN·AEP',PSPPI:'PSPPI'};
+let SES=null;try{SES=JSON.parse(sessionStorage.getItem('pat-ses')||'null')}catch(_){}
+if(SES&&(!SES.token||!(SES.a in SCOPE)))SES=null;
+const saveSes=()=>{try{SES?sessionStorage.setItem('pat-ses',JSON.stringify(SES)):sessionStorage.removeItem('pat-ses')}catch(_){}};
+const allIds=()=>IND.filter(i=>!SES||SCOPE[SES.a]==null||i.area===SCOPE[SES.a]).map(i=>i.id);
+async function api(action,data){
+  if(!API||/PEGA_AQUI/.test(API)){const e=new Error('Falta configurar la dirección de la API en config.js.');e.code='config';throw e}
+  let r;
+  try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:SES?SES.token:'',...(data||{})}),redirect:'follow'})}
+  catch(_){const e=new Error('No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.');e.code='red';throw e}
+  let j;try{j=await r.json()}catch(_){const e=new Error('El servidor respondió con un formato inesperado.');e.code='formato';throw e}
+  if(!j||!j.ok){const e=new Error((j&&j.error)||'Error del servidor.');e.code=(j&&j.code)||'error';
+    if(e.code==='auth'&&SES){SES=null;saveSes();setTimeout(()=>{alertLogin('Tu sesión terminó. Vuelve a entrar.')},0)}
+    throw e}
+  return j;
+}
+let AV={},LOG=[],names={};
+let q=0,area='Todas',open=null;const who=()=>SES?SES.n:'';
+try{const sq=sessionStorage.getItem('pat-q');if(sq!==null)q=+sq||0;area=sessionStorage.getItem('pat-a')||'Todas'}catch(e){}
+
+function lastQ(i){for(let k=3;k>=0;k--)if(AV[key(i.id,k)])return k;return -1}
+// Cumplimiento = alcanzado / programado del trimestre. Avance anual = último acumulado (o suma de trimestres) / meta anual.
+function calc(ind,qi,r){
+  if(!r||r.real===null||r.real===''||!Number.isFinite(+r.real)||+r.real<0)return null;
+  const res=+r.real,prog=ind.prog[qi],cum=res/prog*100;
+  let anual;
+  if(ind.t==='per'){let s=0;for(let k=0;k<qi;k++){const o=AV[key(ind.id,k)];if(o&&Number.isFinite(+o.real))s+=+o.real}anual=(s+res)/ind.meta*100}
+  else anual=res/ind.meta*100;
+  const [g,y,inc]=ind.sem; const c=inc?(cum>=g?'g':cum>=y?'y':'r'):(cum>g?'g':cum>y?'y':'r');
+  return {res,cum,anual,prog,c};
+}
+function visible(){const ids=allIds();return IND.filter(i=>ids.includes(i.id)&&(area==='Todas'||i.area===area))}
+
+function renderBars(){
+  $('#qs').innerHTML=Q.map((t,i)=>`<button aria-pressed="${i===q}" data-q="${i}">${t} <span class="lbl" style="color:inherit;opacity:.75">${QL[i]}</span></button>`).join('');
+  const all=!SES||SCOPE[SES.a]==null;$('#as').parentElement.hidden=!all;if(!all)area='Todas';
+  $('#ses').innerHTML=SES?`<span>Sesión: <strong>${esc(SES.n)}</strong> · ${esc(all?'DATMP · todos los indicadores':(AREAS[SCOPE[SES.a]]||SES.a))}</span><button class="btn ghost sm" id="cpw" type="button">Cambiar contraseña</button><button class="lnk" id="lo" type="button">Cerrar sesión</button>${SES.inicial?'<span class="warn">Usas tu contraseña inicial: cámbiala</span>':''}`:'';
+  $('#as').innerHTML=['Todas',...Object.keys(AREAS)].map(a=>`<button aria-pressed="${a===area}" data-a="${esc(a)}" title="${esc(AREAS[a]||'Todas las áreas')}">${esc(a)}</button>`).join('');
+}
+function renderSum(){
+  const v=visible(); let k={g:0,y:0,r:0,n:0};
+  v.forEach(i=>{const c=calc(i,q,AV[key(i.id,q)]);k[c?c.c:'n']++});
+  const cap=v.length-k.n;
+  $('#sum').innerHTML=`<div><b>${cap} de ${v.length}</b><span>indicadores capturados en ${Q[q]}</span></div>
+  <div><b>${k.g}</b><span><span class="dot dg"></span>en verde</span></div>
+  <div><b>${k.y}</b><span><span class="dot dy"></span>en amarillo</span></div>
+  <div><b>${k.r}</b><span><span class="dot dr"></span>en rojo</span></div>
+  <div><b>${k.n}</b><span><span class="dot dn"></span>sin captura</span></div>`;
+}
+function renderMx(){
+  const v=visible(); let h=`<thead><tr><th>Ind.</th><th>Indicador y área</th>${Q.map((t,i)=>`<th class="q${i===q?' on':''}" scope="col">${t}</th>`).join('')}</tr></thead><tbody>`;
+  let ej=0;
+  v.forEach(i=>{
+    if(i.eje!==ej){ej=i.eje;h+=`<tr class="eje"><td colspan="6">${esc(EJES[ej])}</td></tr>`}
+    h+=`<tr><td class="id">${i.id}</td><td class="nm">${esc(i.nom)}<small>${esc(AREAS[i.area])} · ${esc(i.jef)} · meta ${pv(i,i.meta)} ${esc(i.u)}</small></td>`;
+    Q.forEach((t,qi)=>{const k=key(i.id,qi),c=calc(i,qi,AV[k]);const sel=open&&open.id===i.id&&open.q===qi;
+      h+=`<td><button class="cell${sel?' sel':''}" data-i="${i.id}" data-qq="${qi}" aria-label="${esc(i.id+' '+i.nom+', '+t+': '+(c?fmt(c.cum)+'% de cumplimiento':'sin captura'))}">${c?`<span><span class="dot d${c.c}"></span>${fmt(c.cum)}%</span><em>${pv(i,c.res)} de ${pv(i,c.prog)}</em>`:`<span><span class="dot dn"></span>Capturar</span><em>prog. ${pv(i,i.prog[qi])}</em>`}</button></td>`});
+    h+='</tr>';
+  });
+  $('#mx').innerHTML=h+'</tbody>';
+}
+function renderPanel(){
+  const pn=$('#pn');
+  if(!open){if(pn.open)pn.close();return}
+  const i=IND.find(x=>x.id===open.id),qi=open.q,k=key(i.id,qi),r=AV[k]||{};
+
+  const TIP={acum:'Acumulado al trimestre: total logrado desde enero',per:'Valor del trimestre: solo lo logrado en '+Q[qi],pct:'Porcentaje acumulado: captura el porcentaje alcanzado (por ejemplo 6.2)'}[i.t];
+  pn.innerHTML=`<div class="mh"><div class="ph"><div><p class="kick" style="margin:0">Indicador ${i.id} · ${Q[qi]} (${QL[qi]} 2027)</p><h2 id="pt">${esc(i.nom)}</h2></div><button class="x" id="cl" aria-label="Cerrar">×</button></div>
+  <p class="meta">${esc(AREAS[i.area])} · ${esc(i.jef)}<br>Meta anual ${pv(i,i.meta)} ${esc(i.u)}</p>
+  <div class="tabs" role="tablist"><button role="tab" id="tb-ficha" aria-controls="vw-ficha" aria-selected="${tab==='ficha'}" data-tab="ficha">Resumen y ficha</button><button role="tab" id="tb-cap" aria-controls="vw-cap" aria-selected="${tab==='cap'}" data-tab="cap">Registrar avance ${Q[qi]}</button></div></div>
+  <div class="mb">
+  <div id="vw-ficha" role="tabpanel" aria-labelledby="tb-ficha" ${tab==='ficha'?'':'hidden'}>${resumenHTML(i,qi)}${fichaHTML(i)}<div class="act tocap"><button class="btn" type="button" data-tab="cap">Registrar avance de ${Q[qi]}</button></div></div>
+  <div id="vw-cap" role="tabpanel" aria-labelledby="tb-cap" ${tab==='cap'?'':'hidden'}>
+  <div class="frm"><div><strong>Programado ${Q[qi]}: ${pv(i,i.prog[qi])}</strong> ${esc(i.u)}</div><div class="lbl">${esc(TIP)}</div></div>
+  <form id="fm" novalidate>
+   <label class="f"><span>Alcanzado en ${Q[qi]} <i>${i.t==='pct'?'en %':esc(i.u)}</i></span><input id="fr" inputmode="decimal" type="number" min="0" step="any" value="${esc(r.real??'')}" required></label>
+   <div class="res" id="rs"></div>
+   <label class="f"><span>Avance cualitativo <i>qué se hizo en el trimestre</i></span><textarea id="fc" maxlength="1500">${esc(r.coment||'')}</textarea></label>
+   <label class="f"><span>Problemática y acciones de mejora <i id="am">opcional</i></span><textarea id="fa" maxlength="1500">${esc(r.acciones||'')}</textarea></label>
+   <label class="f"><span>Evidencia <i>${esc(i.ver)}</i></span><input id="fe" maxlength="400" placeholder="Número de oficio, nombre del archivo o enlace" value="${esc(r.evid||'')}"></label>
+   <div class="act"><button class="btn" id="sv" type="submit" ${canWrite?'':'disabled'}>Guardar avance</button>
+   
+</div>
+   <div class="msg" id="ms" role="status">${canWrite?'':'Tu nivel de acceso es de solo lectura.'}</div>
+  </form>
+  <div class="who" id="wh">${r.at?'Última captura: '+(r.quien?esc(r.quien):'<span data-u="'+esc(r.by)+'"></span>')+' · '+esc(new Date(r.at).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})):'Sin captura previa en este trimestre.'}</div>
+  </div></div>`;
+  if(flash){$('#ms').textContent=flash;flash=''}
+  if(!pn.open){try{pn.showModal()}catch(_){pn.setAttribute('open','')}}
+  fillNames(pn);preview();
+  pn.querySelectorAll('input').forEach(n=>n.addEventListener('input',preview));
+}
+const CORTE=['31 de marzo','30 de junio','30 de septiembre','31 de diciembre'];
+function resumenHTML(i,qi){
+  const f=FICHA[i.id]||{},c=calc(i,qi,AV[key(i.id,qi)]);
+  const como={acum:'Total logrado desde enero hasta el cierre del trimestre.',per:'Solo lo logrado dentro del trimestre (no acumular).',pct:'El porcentaje alcanzado al cierre del trimestre (por ejemplo 6.2).'}[i.t];
+  return `<div class="rx">
+   <p class="rq">${esc(f.objInd||f.objetivo||i.nom)}</p>
+   <div class="formula"><div>${esc(f.num||'')}</div><div class="ln">${esc(f.den||'')}</div><div class="lbl">× 100</div></div>
+   <div class="kp"><div><b>${pv(i,i.meta)}</b><span>meta anual 2027</span></div><div><b>${pv(i,i.prog[qi])}</b><span>programado ${Q[qi]}</span></div><div><b>${c?fmt(c.cum)+'%':'—'}</b><span>${c?'cumplimiento '+Q[qi]:'sin captura en '+Q[qi]}</span></div></div>
+   <dl>
+    <dt>Programación</dt><dd><table class="pq"><tr>${Q.map((x,k)=>`<th${k===qi?' style="color:var(--teal)"':''}>${x}</th>`).join('')}</tr><tr>${i.prog.map(n=>`<td>${pv(i,n)}</td>`).join('')}</tr></table></dd>
+    <dt>Qué capturar</dt><dd>${esc(como)} Corte al ${CORTE[qi]} de 2027.</dd>
+    <dt>Semáforo</dt><dd class="chips"><span><span class="dot dg"></span>${esc((f.sem||[])[0]||'')}</span><span><span class="dot dy"></span>${esc((f.sem||[])[1]||'')}</span><span><span class="dot dr"></span>${esc((f.sem||[])[2]||'')}</span></dd>
+    <dt>Evidencia</dt><dd>${esc(f.verif||i.ver)}</dd>
+    <dt>Responsable</dt><dd>${esc(AREAS[i.area])} · ${esc(i.jef)}</dd>
+    <dt>Frecuencia</dt><dd>${esc(f.frec||'Trimestral')} · cobertura ${esc(f.cobertura||f.desag||'')}</dd>
+   </dl>
+  </div>`;
+}
+function fichaHTML(i){
+  const f=FICHA[i.id];if(!f)return '<p class="note">Este indicador no tiene ficha técnica en el Programa de Trabajo.</p>';
+  const row=(l,v)=>v?`<dt>${l}</dt><dd>${esc(v)}</dd>`:'';
+  return `<details class="fi"><summary>Ver ficha técnica completa</summary>
+   <p class="src">Ficha técnica y cédula del indicador de seguimiento · PAT CBS 2027 · Origen: ${esc(f.origen)} · <a href="${PT_URL}" target="_blank" rel="noopener" style="color:var(--teal)">Programa de Trabajo DATMP 2027, pág. ${esc(f.pag)}</a></p>
+   <dl style="margin-top:14px">${row('Programa o proyecto',f.programa)}${row('Descripción',f.descripcion)}${row('Objetivo',f.objetivo)}${row('Metas',f.metas)}${row('Estrategia',f.estrategia)}${row('Línea de acción DPES',f.linea)}${row('Área responsable',f.area)}</dl>
+   <h3>1. Datos del indicador</h3>
+   <dl>${row('Alineación',f.alineacion)}${row('Relevancia',f.relevancia)}${row('BSC',f.bsc)}${row('Cobertura',f.cobertura)}${row('Eje central CBS 2027',f.ejeCentral)}${row('Propuesta de valor',f.valor)}</dl>
+   <h3>2. Datos de identificación del indicador</h3>
+   <dl>${row('Nombre',f.nombre)}${row('Objetivo',f.objInd)}${row('Método de cálculo',f.calculo)}${row('Identificador',i.id)}${row('Tipo de indicador',f.tipo)}${row('Nivel de resultados',f.nivel)}${row('Unidad de medida',f.unidad)}${row('Desagregación geográfica',f.desag)}${row('Frecuencia de medición',f.frec)}${row('Área responsable del indicador',f.areaInd)}</dl>
+   <h3>3. Determinación de metas</h3>
+   <dl>${row('Línea basal',f.lineaBase==='No disponible'?'Sin dato en la ficha':f.lineaBase)}${row('Meta anual',f.metaAnual+' · '+f.metaPct+' · enero – diciembre 2027')}
+    <dt>Programación trimestral</dt><dd><table class="pq"><tr>${Q.map(x=>`<th>${x}</th>`).join('')}</tr><tr>${i.prog.map(n=>`<td>${pv(i,n)}</td>`).join('')}</tr></table><span class="lbl">${i.t==='per'?'Valor de cada trimestre':'Acumulado al trimestre'}</span></dd>
+    ${row('Comportamiento hacia la meta',f.comport)}
+    <dt>Semaforización</dt><dd class="chips"><span><span class="dot dg"></span>Verde ${esc(f.sem[0])}</span><span><span class="dot dy"></span>Amarillo ${esc(f.sem[1])}</span><span><span class="dot dr"></span>Rojo ${esc(f.sem[2])}</span></dd>
+    ${row('Método de verificación',f.verif)}</dl>
+  </details>`;
+}
+function readForm(){const i=IND.find(x=>x.id===open.id),e=$('#fr');return {i,real:e&&e.value!==''?+e.value:null}}
+function preview(){
+  const {i,real}=readForm(),c=calc(i,open.q,{real}),rs=$('#rs');
+  if(!c){rs.innerHTML='<span class="lbl" style="grid-column:span 2">Captura el valor alcanzado para ver el cumplimiento y su semáforo.</span>';return}
+  const lab={g:'Verde · en meta',y:'Amarillo · atención',r:'Rojo · requiere acciones'}[c.c];
+  rs.innerHTML=`<b>${fmt(c.cum)}%</b><span><span class="dot d${c.c}"></span><strong>${lab}</strong></span>
+   <span class="lbl">${pv(i,c.res)} de ${pv(i,c.prog)} programado · avance anual ${fmt(Math.min(c.anual,999))}%<div class="meter"><i style="width:${Math.min(100,c.anual)}%"></i></div></span>`;
+}
+async function fillNames(root){
+  const els=[...root.querySelectorAll('[data-u]')],ids=[...new Set(els.map(e=>e.dataset.u).filter(Boolean))];
+  if(user&&ids.length){try{const ps=await user.profiles(ids);ids.forEach(id=>names[id]=(ps[id]&&ps[id].name)||'Una persona del equipo')}catch(e){}}
+  els.forEach(e=>e.textContent=names[e.dataset.u]||'Una persona del equipo');
+}
+function render(){renderBars();renderSum();renderMx();renderPanel()}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.q){q=+b.dataset.q;try{sessionStorage.setItem('pat-q',q)}catch(_){}renderBars();renderSum();renderMx();return}
+  if(b.dataset.a){area=b.dataset.a;try{sessionStorage.setItem('pat-a',area)}catch(_){}if(open&&area!=='Todas'&&IND.find(x=>x.id===open.id).area!==area)open=null;render();return}
+  if(b.dataset.tab){tab=b.dataset.tab;const pn=$('#pn');pn.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tab));$('#vw-ficha').hidden=tab!=='ficha';$('#vw-cap').hidden=tab!=='cap';pn.scrollTop=0;if(tab==='cap'){const f=$('#fr');f&&f.focus({preventScroll:true})}else $('#tb-ficha').focus();return}
+  if(b.id==='xp'){await exportPDF(b);return}
+  if(b.id==='cpw'||b.id==='lcp'){openPw();return}
+  if(b.id==='pwx'){$('#pw').close();return}
+  if(b.id==='lo'){SES=null;saveSes();location.reload();return}
+  if(b.dataset.i&&!allIds().includes(b.dataset.i))return;
+  if(b.dataset.i){open={id:b.dataset.i,q:+b.dataset.qq};tab='ficha';if(open.q!==q){q=open.q}render();$('#pn').scrollTop=0;setTimeout(()=>{const f=wide()?$('#fr'):$('#tb-ficha');f&&f.focus({preventScroll:true})},0);return}
+  if(b.id==='cl'){closeM();return}
+});
+const closeM=()=>{const id=open&&open.id,qq=open&&open.q;open=null;render();const c=id&&document.querySelector(`.cell[data-i="${id}"][data-qq="${qq}"]`);c&&c.focus({preventScroll:true})};
+$('#pn').addEventListener('cancel',e=>{e.preventDefault();closeM()});
+$('#pn').addEventListener('click',e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeM()}});
+document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='fm')return;
+  e.preventDefault();const ms=$('#ms');const {i,real}=readForm(),qi=open.q,k=key(i.id,qi);
+  const c=calc(i,qi,{real});
+  if(!c){ms.innerHTML='<span class="err">Captura el valor alcanzado (un número igual o mayor que cero).</span>';return}
+  const acciones=$('#fa').value.trim();
+  const sv=$('#sv');sv.disabled=true;ms.textContent='Guardando en la hoja de Drive…';
+  try{const r=await api('guardar',{ind:i.id,q:qi,real,coment:$('#fc').value.trim(),acciones,evid:$('#fe').value.trim()});
+    AV[k]=r.avance;flash='Avance guardado en «Control de indicadores PAT DATMP 2027».';ms.textContent=flash;renderSum();renderMx();renderPanel();
+  }catch(err){sv.disabled=false;ms.innerHTML='<span class="err">'+esc(err.code==='auth'?'Tu sesión terminó. Vuelve a entrar.':'No se guardó: '+err.message)+'</span>'}
+});
+function openPw(){
+  const f=$('#pwf');f.reset();$('#pwm').textContent='';$('#pwx').textContent='Cancelar';['#pc','#pa','#pb'].forEach(x=>$(x).type='password');
+  $('#pul').style.display=SES?'none':'';if(!SES)$('#pu').value=$('#lu').value.trim();
+  $('#pwu').textContent=SES?'Usuario: '+SES.u+' · '+SES.n:'Escribe tu usuario, tu contraseña actual y la nueva.';
+  $('#pw').showModal();(SES||$('#pu').value?$('#pc'):$('#pu')).focus();
+}
+$('#pv').addEventListener('change',e=>['#pc','#pa','#pb'].forEach(x=>$(x).type=e.target.checked?'text':'password'));
+$('#pwf').addEventListener('submit',async e=>{
+  e.preventDefault();e.stopPropagation();const m=$('#pwm'),bt=$('#pok'),err=(t,f)=>{m.innerHTML='<span class="err">'+esc(t)+'</span>';f&&$(f).focus()};
+  const u=SES?SES.u:$('#pu').value.trim().toLowerCase(),cur=$('#pc').value,a=$('#pa').value,b2=$('#pb').value;
+  if(!u)return err('Escribe tu usuario.','#pu');
+  if(!cur)return err('Escribe tu contraseña actual.','#pc');
+  if(a.length<8)return err('La nueva contraseña debe tener al menos 8 caracteres.','#pa');
+  if(a!==b2)return err('La confirmación no coincide con la nueva contraseña.','#pb');
+  if(a===cur)return err('La nueva contraseña debe ser distinta de la actual.','#pa');
+  bt.disabled=true;m.textContent='Guardando…';
+  try{const r=await api('cambiarPass',{usuario:u,actual:cur.trim(),nueva:a.trim()});
+    if(SES&&r.token){SES.token=r.token;SES.inicial=false;saveSes();renderBars()}
+    m.textContent=SES?'Contraseña actualizada. Úsala la próxima vez que entres.':'Contraseña actualizada. Ya puedes entrar con ella.';if(!SES){$('#lu').value=u;$('#lp').value=''}$('#pwx').textContent='Cerrar';$('#pc').value=$('#pa').value=$('#pb').value='';
+  }catch(e2){err(e2.message,e2.code==='actual'?'#pc':e2.code==='nueva'?'#pa':null)}
+  finally{bt.disabled=false}
+},true);
+// ---------- Reporte PDF con el formato de «Control de indicadores PAT DATMP 2027» ----------
+const SEMT={g:'Verde',y:'Amarillo',r:'Rojo'};
+const SEMC={Verde:[31,122,77],Amarillo:[176,120,0],Rojo:[179,38,30]};
+const pdfTxt=x=>String(x??'').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x00-\xFF–—•€]/g,'');
+const pc1=n=>Number.isFinite(n)?(Math.round(n*10)/10).toFixed(1)+'%':'';
+function rowOf(i){
+  const f=FICHA[i.id]||{},v=n=>i.t==='pct'?pc1(n):String(n),cells=[];
+  Q.forEach((t,qi)=>{const c=calc(i,qi,AV[key(i.id,qi)]);cells.push(v(i.prog[qi]),c?v(c.res):'',c?pc1(c.cum):'',c?SEMT[c.c]:'')});
+  const l=lastQ(i);let an='',sa='',st='Sin captura',obs='',fe='';
+  if(l>=0){const c=calc(i,l,AV[key(i.id,l)]);
+    if(c){const A=c.anual;an=pc1(A);const [g,y,inc]=i.sem;sa=SEMT[inc?(A>=g?'g':A>=y?'y':'r'):(A>g?'g':A>y?'y':'r')]}
+    st='Registrado';
+    obs=Q.map((t,qi)=>{const r=AV[key(i.id,qi)];if(!r)return '';const x=[r.coment,r.acciones&&('Acciones: '+r.acciones),r.evid&&('Evidencia: '+r.evid)].filter(Boolean).join(' · ');return x?t+': '+x:''}).filter(Boolean).join('\n');
+    fe=new Date(Math.max(...Q.map((t,qi)=>(AV[key(i.id,qi)]||{}).at||0))).toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'})}
+  const regla='Verde '+(f.sem||[])[0]+' · Amarillo '+(f.sem||[])[1]+' · Rojo '+(f.sem||[])[2];
+  return {main:[i.id,i.nom,i.jef,i.u,{acum:'Acumulado al trimestre',per:'Valor del trimestre',pct:'Porcentaje acumulado'}[i.t],v(i.meta),regla,...cells,an,sa],det:[i.id,i.nom,st,i.ver,obs||'—',fe||'—']};
+}
+const loadJS=src=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>ko(new Error('load'));document.head.appendChild(e)});
+let libs=null;
+const getLibs=()=>libs||(libs=loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(()=>loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')).catch(e=>{libs=null;throw e}));
+async function exportPDF(btn){
+  const xm=$('#xm'),say=t=>{xm.textContent=t};
+  btn.disabled=true;say('Preparando el reporte…');
+  try{
+    await getLibs();
+    const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'pt',format:'legal'});
+    const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=28;
+    const inds=visible(),rows=inds.map(rowOf);
+    const all=!SES||SCOPE[SES.a]==null,now=new Date();
+    const head=()=>{doc.setFillColor(0,47,42);doc.rect(0,0,W,46,'F');doc.setFillColor(165,127,44);doc.rect(0,46,W,3,'F');
+      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(13);
+      doc.text(pdfTxt('Control de indicadores · Programa Anual de Trabajo 2027 · DATMP'),M,22);
+      doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(230,209,148);
+      doc.text(pdfTxt((SES?SES.n+' · ':'')+(all?(area==='Todas'?'Todas las áreas':AREAS[area]):(AREAS[SCOPE[SES.a]]||''))+' · Corte al '+now.toLocaleString('es-MX',{dateStyle:'long',timeStyle:'short'})),M,36)};
+    const foot=()=>{const n=doc.internal.getNumberOfPages();for(let k=1;k<=n;k++){doc.setPage(k);doc.setFontSize(7.5);doc.setTextColor(77,77,77);
+      doc.text(pdfTxt('Fuente: registro de avance del PAT DATMP 2027 y fichas técnicas. Cumplimiento = alcanzado / programado del trimestre; avance anual = último acumulado (o suma de trimestres) / meta anual.'),M,H-14);
+      doc.text('Página '+k+' de '+n,W-M,H-14,{align:'right'})}};
+    const semCell=d=>{if(d.section!=='body')return;const t=String(d.cell.raw||'');if(SEMC[t]){d.cell.styles.textColor=[255,255,255];d.cell.styles.fillColor=SEMC[t];d.cell.styles.fontStyle='bold'}};
+    const base={theme:'grid',margin:{top:60,left:M,right:M,bottom:30},styles:{font:'helvetica',fontSize:6.6,cellPadding:2.4,lineColor:[217,207,174],lineWidth:.4,textColor:[22,26,29],valign:'middle',overflow:'linebreak'},
+      headStyles:{fillColor:[30,91,79],textColor:255,fontStyle:'bold',halign:'center',valign:'middle',lineColor:[255,255,255],lineWidth:.4},
+      alternateRowStyles:{fillColor:[251,250,246]},didDrawPage:head,didParseCell:semCell};
+    head();
+    const qh=['T1 · ene–mar 2027','T2 · abr–jun 2027','T3 · jul–sep 2027','T4 · oct–dic 2027'];
+    const sub=['Prog.','Alcanz.','Cumpl.','Semáf.'];
+    doc.autoTable({...base,startY:60,
+      head:[[...['ID','Indicador','Jefatura responsable','Unidad de medida','Tipo de registro','Meta anual','Regla de semáforo'].map(t=>({content:t,rowSpan:2})),...qh.map(t=>({content:t,colSpan:4,styles:{fillColor:[22,70,60]}})),{content:'Avance anual',rowSpan:2},{content:'Semáforo anual',rowSpan:2}],
+        Q.flatMap(()=>sub)].map(r=>r.map(c=>typeof c==='string'?pdfTxt(c):{...c,content:pdfTxt(c.content)})),
+      body:rows.map(r=>r.main.map(pdfTxt)),
+      columnStyles:{0:{cellWidth:20,fontStyle:'bold',halign:'center'},1:{cellWidth:92},2:{cellWidth:70},3:{cellWidth:50},4:{cellWidth:42},5:{cellWidth:30,halign:'right'},6:{cellWidth:64,fontSize:5.8},
+        ...Object.fromEntries(Array.from({length:16},(_,k)=>[7+k,{halign:k%4===3?'center':'right',cellWidth:k%4===3?34:29}])),23:{halign:'right',cellWidth:32},24:{halign:'center',cellWidth:36}}});
+    doc.autoTable({...base,startY:doc.lastAutoTable.finalY+18,
+      head:[['ID','Indicador','Estatus del registro','Medio de verificación','Observaciones de la jefatura','Fecha de última actualización'].map(pdfTxt)],
+      body:rows.map(r=>r.det.map(pdfTxt)),
+      columnStyles:{0:{cellWidth:20,fontStyle:'bold',halign:'center'},1:{cellWidth:120},2:{cellWidth:58,halign:'center'},3:{cellWidth:170},4:{cellWidth:'auto'},5:{cellWidth:62,halign:'center'}}});
+    foot();
+    const pad=n=>String(n).padStart(2,'0'),fn=`Reporte PAT DATMP 2027 - ${all?'DATMP':(SES?SES.a:'')} - ${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}.pdf`;
+    doc.save(fn);say('Reporte descargado: '+fn);
+  }catch(e){const c=e&&e.code;
+    say(e&&e.message==='load'?'No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo de nuevo.':'No se pudo generar el reporte.')}
+  finally{btn.disabled=false}
+}
+const st=()=>$('#state');
+let pollT=null,loading=false;
+async function cargar(silent){
+  if(!SES||loading)return;loading=true;
+  if(!silent)st().textContent='Cargando avances desde la hoja de Drive…';
+  try{const r=await api('datos');AV=r.avances||{};
+    st().textContent='Conectado a «Control de indicadores PAT DATMP 2027» · actualizado a las '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+    const keep=open&&busy();renderSum();renderMx();if(!keep)renderPanel()}
+  catch(e){st().textContent=e.message}
+  finally{loading=false}
+}
+function alertLogin(msg){document.body.classList.add('locked');const pn=$('#pn');if(pn.open)pn.close();$('#lm').textContent=msg;$('#lu').focus()}
+const unlock=()=>{document.body.classList.remove('locked');open=null;render();cargar();
+  clearInterval(pollT);pollT=setInterval(()=>{if(document.visibilityState==='visible'&&!busy())cargar(true)},60000)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SES&&!busy())cargar(true)});
+$('#lf').addEventListener('submit',async e=>{
+  e.preventDefault();e.stopPropagation();const lm=$('#lm'),lb=$('#lb');
+  const u=$('#lu').value.trim().toLowerCase(),pw=$('#lp').value.trim();
+  if(!u||!pw){lm.textContent='Escribe tu usuario y tu contraseña.';return}
+  lb.disabled=true;lm.textContent='Verificando…';
+  try{const r=await api('login',{usuario:u,pass:pw});
+    SES={u:r.usuario.u,n:r.usuario.n,a:r.usuario.a,token:r.token,inicial:!!r.usuario.inicial};
+    if(!(SES.a in SCOPE)){SES=null;lm.textContent='Tu área no tiene indicadores asignados en el PAT.';return}
+    saveSes();lm.textContent='';$('#lp').value='';unlock();window.scrollTo(0,0)}
+  catch(err){lm.textContent=err.message;if(err.code==='credenciales')$('#lp').select()}
+  finally{lb.disabled=false}
+},true);
+if(!API||/PEGA_AQUI/.test(API))$('#lm').textContent='Falta configurar la dirección de la API en config.js (ver README).';
+if(SES)unlock();else setTimeout(()=>$('#lu').focus(),0);
+}
+</script>
+</body>
+</html>
