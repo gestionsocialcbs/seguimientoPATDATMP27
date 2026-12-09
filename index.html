@@ -19,6 +19,7 @@
  --gold:light-dark(#A57F2C,#E6D194);--guinda:light-dark(#9B2247,#f08aa6);
  --g:light-dark(#1f7a4d,#4cc48a);--y:light-dark(#a86f00,#e7b43c);--r:light-dark(#b3261e,#f0776e);--n:light-dark(#b9bfc3,#40525a);
  --gbg:light-dark(#e3f1e9,#123a2a);--ybg:light-dark(#fbf0d6,#3a2f12);--rbg:light-dark(#f8e1df,#3d1b19);
+ --ease-out:cubic-bezier(0.23,1,0.32,1);
  --deep:#002F2A;--deep2:#16463C;--cream:#E6D194;--card:var(--paper)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -45,6 +46,17 @@ button,input,textarea,select{font-family:inherit}
 .btn.gold{background:var(--cream);border-color:var(--cream);color:var(--deep)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.gold:disabled{cursor:progress}
+/* movimiento: respuesta al presionar (2), confirmación al guardar (1), indicador de trabajo (5) */
+.btn{transition:transform 160ms var(--ease-out),background-color 300ms var(--ease-out),border-color 300ms var(--ease-out)}
+.cell,.tile,.seg button,.x{transition:transform 160ms var(--ease-out)}
+.btn:active:not(:disabled),.cell:active,.tile:active,.seg button:active,.x:active{transform:scale(.97)}
+.btn.ok{background:var(--g);border-color:var(--g);color:#fff}
+.btn .spin{display:none;width:14px;height:14px;flex:none;border-radius:50%;border:2px solid currentColor;border-right-color:transparent}
+.btn.busy .spin{display:inline-block;animation:spin .8s linear infinite}
+.btn.busy .ico{display:none}
+.btn.gold.busy:disabled{opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.btn.busy .spin{animation:none;border-right-color:currentColor;opacity:.6}}
 
 /* ---------- login ---------- */
 body.locked>:not(#login):not(script):not(dialog){display:none!important}
@@ -191,7 +203,12 @@ textarea{min-height:92px;resize:vertical;line-height:1.5}
 /* ---------- ventana del indicador ---------- */
 .panel{border:0;border-radius:14px;background:var(--paper);color:var(--ink);padding:0;width:min(1100px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,30,25,.45)}
 .panel::backdrop{background:rgba(0,30,26,.6)}
-@media(prefers-reduced-motion:no-preference){.panel[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.99)}}}
+@media(prefers-reduced-motion:no-preference){.panel[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.99)}}
+ .panel{transition:opacity 150ms var(--ease-out),transform 150ms var(--ease-out),overlay 150ms allow-discrete,display 150ms allow-discrete}
+ .panel:not([open]){opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.panel{transition:opacity 150ms ease,overlay 150ms allow-discrete,display 150ms allow-discrete}.panel:not([open]){opacity:0}}
+.panel::backdrop{transition:opacity 150ms ease,overlay 150ms allow-discrete,display 150ms allow-discrete}
+.panel:not([open])::backdrop{opacity:0}
 .mh{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff;padding:20px 24px 0}
 .ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .ph-t{display:flex;gap:14px;align-items:flex-start}
@@ -227,6 +244,7 @@ textarea{min-height:92px;resize:vertical;line-height:1.5}
 .pq{width:100%;border-collapse:collapse;font-size:14px}.pq th,.pq td{border:1px solid var(--rule);padding:6px;text-align:center}.pq th{color:var(--mut);font-weight:700}.pq th.on{color:var(--teal);background:var(--tealbg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px 16px}.chips span{display:inline-flex;align-items:center}
 details.fi{margin-top:22px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:no-preference){details.fi[open]:not(.keep)>:not(summary){animation:reveal 200ms var(--ease-out)}@keyframes reveal{from{opacity:0;transform:translateY(4px)}}}
 summary{cursor:pointer;color:var(--teal);font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px}
 summary::marker{color:var(--gold)}
 .fi h3{font-size:15px;color:var(--teal);margin:24px 0 10px;padding-top:14px;border-top:1px solid var(--rule)}
@@ -242,6 +260,8 @@ summary::marker{color:var(--gold)}
 .res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:14px;padding:14px;border-radius:8px;background:var(--soft)}
 .res b{font:800 36px/1 Manrope,sans-serif;letter-spacing:-.02em;grid-row:span 2}
 .res.r-g{background:var(--gbg)}.res.r-y{background:var(--ybg)}.res.r-r{background:var(--rbg)}
+.res.r-g{--fl:color-mix(in srgb,var(--g) 40%,transparent)}.res.r-y{--fl:color-mix(in srgb,var(--y) 40%,transparent)}.res.r-r{--fl:color-mix(in srgb,var(--r) 40%,transparent)}
+@media(prefers-reduced-motion:no-preference){.res.flash{animation:flash 600ms var(--ease-out)}@keyframes flash{30%{box-shadow:0 0 0 5px var(--fl,transparent)}}}
 .res.r-g b{color:var(--g)}.res.r-y b{color:var(--y)}.res.r-r b{color:var(--r)}
 .meter{height:6px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:3px;overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--teal)}
@@ -290,7 +310,7 @@ summary::marker{color:var(--gold)}
 <section class="top" id="top"><div class="wrap">
  <div class="top-h">
   <div><p class="kick" id="kk">Programa Anual de Trabajo 2027</p><h1 id="ttl">Avance del primer trimestre</h1></div>
-  <div class="exp"><button class="btn gold" id="xp" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Exportar reporte PDF</button><p class="msg" id="xm" role="status"></p></div>
+  <div class="exp"><button class="btn gold" id="xp" type="button"><span class="spin" aria-hidden="true"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Exportar reporte PDF</button><p class="msg" id="xm" role="status"></p></div>
  </div>
  <div class="bar">
   <div><div class="lbl" id="lq">Trimestre</div><div class="seg" role="group" aria-labelledby="lq" id="qs"></div><div class="qn" id="qn"></div></div>
@@ -451,6 +471,7 @@ function renderPanel(){
   const i=IND.find(x=>x.id===open.id),qi=open.q,k=key(i.id,qi),r=AV[k]||{};
 
   const TIP={acum:'Acumulado al trimestre: total logrado desde enero',per:'Valor del trimestre: solo lo logrado en '+Q[qi],pct:'Porcentaje acumulado: captura el porcentaje alcanzado (por ejemplo 6.2)'}[i.t];
+  const fiOpen=!!(pn.open&&pn.querySelector('details.fi[open]')),fiScroll=pn.scrollTop;
   pn.innerHTML=`<div class="mh"><div class="ph"><div class="ph-t"><span class="idb">${i.id}</span><div><p class="kick">${esc(EJES[i.eje].split(' · ')[1])}</p><h2 id="pt">${esc(i.nom)}</h2></div></div><button class="x" id="cl" aria-label="Cerrar">${ICO.x}</button></div>
   <div class="jf">${caras(i.jef)}<p class="meta">${esc(AREAS[i.area])}. ${esc(i.jef)}.<br>Meta anual: ${pv(i,i.meta)} ${esc(i.u)}.</p></div>
   <div class="tabs" role="tablist"><button role="tab" id="tb-ficha" aria-controls="vw-ficha" aria-selected="${tab==='ficha'}" data-tab="ficha">Resumen y ficha</button><button role="tab" id="tb-cap" aria-controls="vw-cap" aria-selected="${tab==='cap'}" data-tab="cap">Registrar ${Q[qi]}</button></div><div class="mh-pad"></div></div>
@@ -470,6 +491,7 @@ function renderPanel(){
   </form>
   <div class="who" id="wh">${r.at?'Última captura: '+(r.quien?esc(r.quien):'<span data-u="'+esc(r.by)+'"></span>')+' · '+esc(new Date(r.at).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})):'Todavía no hay registro en este trimestre.'}</div>
   </div></div></div>`;
+  if(fiOpen){const d=pn.querySelector('details.fi');if(d){d.classList.add('keep');d.open=true;d.addEventListener('toggle',()=>{if(!d.open)d.classList.remove('keep')});pn.scrollTop=fiScroll}}
   if(flash){$('#ms').textContent=flash;flash=''}
   if(!pn.open){try{pn.showModal()}catch(_){pn.setAttribute('open','')}}
   fillNames(pn);preview();
@@ -550,9 +572,14 @@ document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='fm')re
   const acciones=$('#fa').value.trim();
   const sv=$('#sv');sv.disabled=true;ms.textContent='Guardando en la hoja de Drive…';
   try{const r=await api('guardar',{ind:i.id,q:qi,real,coment:$('#fc').value.trim(),acciones,evid:$('#fe').value.trim()});
-    AV[k]=r.avance;flash='Avance guardado en «Control de indicadores PAT DATMP 2027».';ms.textContent=flash;renderSum();renderMx();renderPanel();
+    AV[k]=r.avance;flash='Avance guardado en «Control de indicadores PAT DATMP 2027».';ms.textContent=flash;renderSum();renderMx();renderPanel();confirmarGuardado();
   }catch(err){sv.disabled=false;ms.innerHTML='<span class="err">'+esc(err.code==='auth'?'Tu sesión terminó. Vuelve a entrar.':'No se guardó: '+err.message)+'</span>'}
 });
+function confirmarGuardado(){
+  const b=$('#sv'),rs=$('#rs');if(!b)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.classList.add('ok');b.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Guardado';rs&&rs.classList.add('flash')}));
+  setTimeout(()=>{if(b.isConnected){b.classList.remove('ok');b.textContent='Guardar avance'}},2000);
+}
 function openPw(){
   const f=$('#pwf');f.reset();$('#pwm').textContent='';$('#pwx').textContent='Cancelar';['#pc','#pa','#pb'].forEach(x=>$(x).type='password');
   $('#pul').style.display=SES?'none':'';if(!SES)$('#pu').value=$('#lu').value.trim();
@@ -597,7 +624,7 @@ let libs=null;
 const getLibs=()=>libs||(libs=loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(()=>loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')).catch(e=>{libs=null;throw e}));
 async function exportPDF(btn){
   const xm=$('#xm'),say=t=>{xm.textContent=t};
-  btn.disabled=true;say('Preparando el reporte…');
+  btn.disabled=true;btn.classList.add('busy');say('Preparando el reporte…');
   try{
     await getLibs();
     const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'pt',format:'legal'});
@@ -634,7 +661,7 @@ async function exportPDF(btn){
     doc.save(fn);say('Reporte descargado: '+fn);
   }catch(e){const c=e&&e.code;
     say(e&&e.message==='load'?'No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo de nuevo.':'No se pudo generar el reporte.')}
-  finally{btn.disabled=false}
+  finally{btn.disabled=false;btn.classList.remove('busy')}
 }
 const st=()=>$('#state');
 let pollT=null,loading=false;
